@@ -1,0 +1,10 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,"Normal import","applied=17; rejected=7; skipped=0; rows=24; total=85","applied=17; rejected=7; skipped=0; rows=24; total=85",PASS,"input/practice-data.csv"
+T02,"Data is still there after reopening","rows=24; total=85","rows=24; total=85",PASS,"database closed and opened again"
+T03,"Same file imported twice","applied=0; rejected=0; skipped=24; rows=24; total=85","applied=0; rejected=0; skipped=24; rows=24; total=85",PASS,"input/practice-data.csv"
+T04,"Empty file","failed: input file is empty; rows=24; total=85","failed: input file is empty; rows=24; total=85",PASS,"input/synthetic-T04.csv"
+T05,"Missing quantity","failed: line 2: quantity is missing; rows=24; total=85","failed: line 2: quantity is missing; rows=24; total=85",PASS,"input/synthetic-T05.csv"
+T06,"Constraint violation: out more than balance","REJECTED; balance=4","REJECTED; balance=4",PASS,"synthetic, in code"
+T07,"Transaction rollback","error; balance=4; saved rows=0","error; balance=4; saved rows=0",PASS,"synthetic, temporary database constraint"
+T08,"SQL in a text value is stored as plain text","APPLIED; balance=2","APPLIED; balance=2",PASS,"synthetic, in code"
+T09,"Database refuses a negative balance","refused","refused",PASS,"CHECK constraint"

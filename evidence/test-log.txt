@@ -1,0 +1,36 @@
+$ sh run.sh
+--- First run ---
+Applied: 17, rejected: 7, skipped (already saved): 0
+Database: data/warehouse.mv.db. Exports are in the output folder.
+--- Second run: data is already saved ---
+Applied: 0, rejected: 0, skipped (already saved): 24
+Database: data/warehouse.mv.db. Exports are in the output folder.
+--- Tests ---
+T01 PASS | Normal import
+    expected: applied=17; rejected=7; skipped=0; rows=24; total=85
+    observed: applied=17; rejected=7; skipped=0; rows=24; total=85
+T02 PASS | Data is still there after reopening
+    expected: rows=24; total=85
+    observed: rows=24; total=85
+T03 PASS | Same file imported twice
+    expected: applied=0; rejected=0; skipped=24; rows=24; total=85
+    observed: applied=0; rejected=0; skipped=24; rows=24; total=85
+T04 PASS | Empty file
+    expected: failed: input file is empty; rows=24; total=85
+    observed: failed: input file is empty; rows=24; total=85
+T05 PASS | Missing quantity
+    expected: failed: line 2: quantity is missing; rows=24; total=85
+    observed: failed: line 2: quantity is missing; rows=24; total=85
+T06 PASS | Constraint violation: out more than balance
+    expected: REJECTED; balance=4
+    observed: REJECTED; balance=4
+T07 PASS | Transaction rollback
+    expected: error; balance=4; saved rows=0
+    observed: error; balance=4; saved rows=0
+T08 PASS | SQL in a text value is stored as plain text
+    expected: APPLIED; balance=2
+    observed: APPLIED; balance=2
+T09 PASS | Database refuses a negative balance
+    expected: refused
+    observed: refused
+All cases passed.
